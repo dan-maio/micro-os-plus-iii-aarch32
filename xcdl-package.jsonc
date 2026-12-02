@@ -1,0 +1,30 @@
+{
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii-aarch32",
+      "display": "AArch32 port",
+      "description": "The ARMv7-A AArch32 port of the SMP kernel.",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "sourceFiles": [
+        "src/context_switch.cpp",
+        "src/exception_handler.cpp",
+        "src/handlers.cpp",
+        "src/semihosting-exit.cpp",
+        "src/smp_secondary.cpp",
+        "src/rtos/os-core.cpp"
+      ],
+      "dependencies": [
+        "micro-os-plus.iii-core",
+        "micro-os-plus.port-smp-decls",
+        "micro-os-plus.test-support"
+      ],
+      "alias": "micro-os-plus::aarch32"
+    }
+  ]
+}
