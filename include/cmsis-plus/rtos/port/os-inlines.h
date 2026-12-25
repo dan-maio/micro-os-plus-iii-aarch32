@@ -199,6 +199,30 @@ namespace os
       {
         extern "C" volatile bool _in_isr[OS_NCPU];
 
+        // The IRQs of this core, via the CPSR I bit.
+
+        inline void __attribute__ ((always_inline))
+
+        enable (void)
+
+        {
+
+          __asm__ volatile ("cpsie i" ::: "memory");
+
+        }
+
+
+        inline void __attribute__ ((always_inline))
+
+        disable (void)
+
+        {
+
+          __asm__ volatile ("cpsid i" ::: "memory");
+
+        }
+
+
         inline bool __attribute__ ((always_inline))
         in_handler_mode (void)
         {
